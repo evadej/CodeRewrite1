@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="panel catalog" id="catalog">
+    <div class="section-head catalog-head">
+      <div>
+        <p class="eyebrow">Каталог</p>
+        <h2>Кейсы</h2>
+        <p class="muted">Выбирай кейс, смотри шансы, открывай.</p>
+      </div>
+            <div class="catalog-meta">
+        <span class="pill ghost-pill">Всего кейсов: <strong id="case-count">{{ cases|length }}</strong></span>
+      </div>
+    </div>
+    <div class="case-head case-head"></div>
+         <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1c1c1c;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .item {
+            width: 190px;
+            text-align: center;
+            padding: 5px;
+        }
+        .item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Маленькие ящики">
+            <h3>Маленькие ящики</h3>
+            <div>
+            </div>
+        </div>
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Домашний очаг">
+            <h3>Домашний очаг</h3>
+        </div>
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Кладовая">
+            <h3>Кладовая</h3>
+        </div>
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Спальники">
+            <h3>Спальники</h3>
+        </div>
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Большие ящики">
+            <h3>Большие ящики</h3>
+        </div>
+        <div class="item">
+            <img src="https://i.ibb.co/Mxvgd7g7/Chat-GPT-Image-28-2025-17-57-03.png" alt="Двери">
+            <h3>Двери</h3>
+        </div>
+    </div>
+    {% for tag, grouped in cases|groupby('tag') %}
+      <div class="styles__Header-sc-1is74h3-0 bGpXaI">
+        <h2 class="styles__Title-sc-1is74h3-1 hmKSIU">{{ tag }}</h2>
+      </div>
+      <div class="styles__BoxList-sc-1is74h3-3 cTgRmM">
+        {% for case in grouped %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}
+
+  <div class="modal hidden" id="case-modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" data-close>&times;</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img data-case-image alt="case">
+          <span class="pill ghost-pill" data-case-rarity></span>
+        </div>
+        <div class="modal-info">
+          <p class="eyebrow">Детали кейса</p>
+          <h3 data-case-title></h3>
+          <p class="muted" data-case-note></p>
+          <div class="drop-table" id="drop-table"></div>
+          <div class="modal-actions">
+            <span class="price-tag" data-case-price></span>
+            <button class="btn solid" data-open-case>Открыть</button>
+          </div>
+        </div>
+      </div>
+      <div class="roulette" id="roulette-strip">
+        <div class="roulette-items" id="roulette-items"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="auth-modal" aria-hidden="true">
+    <div class="modal-content auth">
+      <button class="close" data-close>&times;</button>
+      <div class="auth-tabs">
+        <button class="chip active" data-auth-tab="login">Вход</button>
+        <button class="chip" data-auth-tab="signup">Регистрация</button>
+      </div>
+      <form class="auth-form" id="login-form" data-auth="login">
+        <label>Почта <input name="email" type="email" placeholder="you@example.com" required></label>
+        <label>Пароль <input name="password" type="password" placeholder="••••••••" required></label>
+        <button type="submit" class="btn solid">Войти</button>
+      </form>
+      <form class="auth-form hidden" id="signup-form" data-auth="signup">
+        <label>Ник <input name="nick" type="text" placeholder="steel_player" required></label>
+        <label>Почта <input name="email" type="email" placeholder="you@example.com" required></label>
+        <label>Пароль <input name="password" type="password" placeholder="••••••••" required></label>
+        <button type="submit" class="btn solid">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="cases-data" type="application/json">{{ cases|tojson }}</script>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "STEELS CASE" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="backdrop">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="gridlines"></span>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="STEELS CASE">
+      <div class="brand-meta">
+        <div class="brand-name">STEELS CASE</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      {% for link in nav_links %}
+        <a href="{{ link.href }}" class="nav-link">{{ link.label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="top-actions">
+      <button class="btn solid" data-open="signup">Регистрация</button>
+      <button class="btn ghost" data-open="login">Войти</button>
+      <div class="pill live-pill">онлайн <span data-online>{{ online or 0 }}</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-name">STEELS CASE</div>
+        <p>VK Telegram Discord </p>
+      </div>
+      <div class="footer-meta">
+        <p class="muted">© 2025 STEELS CASE. Все права защищены.</p>
+        <p class="muted">Создано с ❤️ для сообщества Rust.</p>
+      </div>
+    </div>
+  </footer>
+
+  {% block extra %}{% endblock %}
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
